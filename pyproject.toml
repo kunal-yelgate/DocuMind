@@ -1,0 +1,9 @@
+[project]
+name = "documint"
+version = "0.1.0"
+description = "Multi-tenant document intelligence and multi-RAG platform"
+requires-python = ">=3.11"
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["backend", "tests"]

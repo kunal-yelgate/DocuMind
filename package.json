@@ -1,0 +1,12 @@
+{
+  "name": "documint",
+  "version": "0.1.0",
+  "private": true,
+  "workspaces": [
+    "apps/web"
+  ],
+  "scripts": {
+    "dev:web": "npm run dev --workspace=@documint/web",
+    "build:web": "npm run build --workspace=@documint/web"
+  }
+}
