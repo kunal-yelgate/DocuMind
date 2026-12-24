@@ -219,16 +219,16 @@ tests/
 
 **Folders/files:** repository root, `infrastructure/docker/`, `docs/runbooks/`.
 
-- [ ] Verify Node.js, Python and package manager versions; document supported versions.
-- [ ] Add or validate root scripts for web development, Python tests, linting and type checking.
-- [ ] Configure Python project dependencies and development extras in `pyproject.toml`.
-- [ ] Add formatter/linter/type-checker configuration for Python and TypeScript.
-- [ ] Create local Docker Compose services for PostgreSQL with pgvector.
-- [ ] Add persistent local database volume and health checks.
-- [ ] Add a safe environment-variable loading pattern.
-- [ ] Complete `.env.example` with documented placeholders only; never commit real credentials.
-- [ ] Add `.gitignore` entries for virtual environments, node modules, caches, local uploads, model files and secrets.
-- [ ] Document setup, startup, shutdown and reset commands.
+- [x] Verify Node.js, Python and package manager versions; document supported versions.
+- [x] Add or validate root scripts for web development, Python tests, linting and type checking.
+- [x] Configure Python project dependencies and development extras in `pyproject.toml`.
+- [x] Add formatter/linter/type-checker configuration for Python and TypeScript.
+- [x] Create local Docker Compose services for PostgreSQL with pgvector.
+- [x] Add persistent local database volume and health checks.
+- [x] Add a safe environment-variable loading pattern.
+- [x] Complete `.env.example` with documented placeholders only; never commit real credentials.
+- [x] Add `.gitignore` entries for virtual environments, node modules, caches, local uploads, model files and secrets.
+- [x] Document setup, startup, shutdown and reset commands.
 
 **Create/update:**
 - `infrastructure/docker/docker-compose.yml` (or keep the root compose file as the single canonical compose file; do not maintain two conflicting definitions).

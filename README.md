@@ -457,7 +457,7 @@ Windows:
 Install dependencies:
 
 ```bash
-pip install -r requirements.txt
+python -m pip install -e ".[dev]"
 ```
 
 ### 3. Configure the Frontend
