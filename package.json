@@ -1,0 +1,16 @@
+{
+  "name": "wiseflow",
+  "version": "0.1.0",
+  "private": true,
+  "workspaces": ["apps/web"],
+  "scripts": {
+    "dev:web": "npm run dev --workspace=@wiseflow/web",
+    "build:web": "npm run build --workspace=@wiseflow/web",
+    "lint:web": "npm run lint --workspace=@wiseflow/web",
+    "typecheck:web": "npm run typecheck --workspace=@wiseflow/web",
+    "test:python": "python -m pytest",
+    "lint:python": "python -m ruff check backend packages tests",
+    "format:python": "python -m ruff format --check backend packages tests",
+    "typecheck:python": "python -m mypy backend packages tests"
+  }
+}

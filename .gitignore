@@ -1,7 +1,29 @@
+# Environment files may contain credentials. Keep only the checked-in template.
 .env
 .env.*
 !.env.example
+!.env.*.example
 
+# Local credentials and private keys
+**/.aws/
+**/.azure/
+**/.config/gcloud/
+**/.ssh/
+**/secrets/
+**/.secrets/
+*.pem
+*.key
+*.p12
+*.pfx
+*.jks
+*.keystore
+id_rsa
+id_ed25519
+credentials.json
+application_default_credentials.json
+service-account*.json
+
+# Local Python environments, caches, and build output
 .venv/
 venv/
 __pycache__/
@@ -9,22 +31,35 @@ __pycache__/
 .pytest_cache/
 .mypy_cache/
 .ruff_cache/
+.tox/
+.nox/
 .coverage
 htmlcov/
+build/
+dist/
+*.egg-info/
 
+# Local JavaScript dependencies and build output
 node_modules/
 .next/
 out/
-dist/
 coverage/
 *.tsbuildinfo
+.turbo/
 
+# Local document data, model files, databases, and backups
 storage/
 uploads/
 local_uploads/
 models/
 model_cache/
+*.sqlite
+*.sqlite3
+*.db
+*.dump
+*.backup
+*.bak
 
+# Logs may contain sensitive document or request data.
 *.log
-*.sqlite*
 .DS_Store

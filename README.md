@@ -21,7 +21,11 @@ WiseFlow addresses these problems with:
 
 ## Project status
 
-WiseFlow is currently in the architecture and implementation-planning stage. The repository defines the target system in the project documentation, but a complete runnable application is not yet present.
+WiseFlow is at the foundation stage. The repository has a minimal Next.js web
+app and a FastAPI backend with health/readiness checks and local-service
+configuration. The document upload, processing, search, chat, and evaluation
+workflows are still planned; the architecture documents describe the target,
+not features that are already complete.
 
 The delivery plan is divided into phases:
 
@@ -322,6 +326,7 @@ Planned tests include:
 
 ## Current documentation
 
+- [Project structure and beginner's guide](docs/PROJECT_STRUCTURE.md)
 - [Project plan](docs/PLAN.md)
 - [System architecture](docs/ARCHITECTURE.md)
 - [Implementation guide](docs/IMPLEMENTATION.md)
@@ -331,3 +336,75 @@ Planned tests include:
 ## Contributing
 
 Before implementing a feature, read the project plan and architecture documents. Keep provider-specific code behind adapters, preserve PostgreSQL as the canonical source of truth, and do not expose a vector store or document asset directly from an API route.
+
+## Phase 1 local setup
+
+### Prerequisites
+
+- Python 3.11 or newer
+- Node.js 20 or newer
+- Docker Desktop or an equivalent Docker Compose runtime
+- npm 10 or newer
+
+### Install dependencies
+
+```powershell
+python -m venv .venv
+.venv\Scripts\Activate.ps1
+python -m pip install -e ".[dev]"
+npm install
+```
+
+### Configure the environment
+
+Copy `.env.example` to `.env` and replace only the local secrets you choose to
+change. Never commit `.env`.
+
+### Start local infrastructure
+
+```powershell
+docker compose up -d postgres redis qdrant minio
+```
+
+The Compose stack provides PostgreSQL with pgvector, Redis, Qdrant, and
+MinIO as an S3-compatible local storage service.
+
+### Run migrations
+
+```powershell
+alembic -c backend/api/alembic.ini upgrade head
+alembic -c backend/api/alembic.ini downgrade base
+alembic -c backend/api/alembic.ini upgrade head
+```
+
+The migration commands verify upgrade and downgrade behavior. Run them against
+a disposable development database.
+
+### Start the applications
+
+```powershell
+uvicorn backend.api.app.main:app --reload --host 127.0.0.1 --port 8000
+npm run dev:web
+```
+
+The API will be available at `http://127.0.0.1:8000`. The frontend will
+normally be available at `http://localhost:3000`.
+
+System endpoints:
+
+- `GET /api/v1/health` reports process liveness.
+- `GET /api/v1/ready` reports PostgreSQL, Redis, Qdrant, and object-storage
+  readiness. A degraded dependency has no secrets or internal configuration
+  details in the response.
+
+### Verification commands
+
+```powershell
+npm run test:python
+npm run lint:python
+npm run format:python
+npm run typecheck:python
+npm run lint:web
+npm run typecheck:web
+npm run build:web
+```
