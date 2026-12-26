@@ -1,5 +1,3 @@
-# Feature modules
+# Web features
 
-Feature modules will contain documents, ingestion, search, chat, evaluations,
-and workspace UI responsibilities. Only modules needed by the implemented
-phase should receive active code.
+Feature-specific UI modules should be added here as implementation phases progress.
