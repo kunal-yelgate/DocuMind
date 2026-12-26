@@ -1,1 +1,1 @@
-"""Application core services."""
+"""Core application configuration and utilities."""

@@ -1,1 +1,1 @@
-"""Queue and cache infrastructure."""
+"""Redis and queue infrastructure."""

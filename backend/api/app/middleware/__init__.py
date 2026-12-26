@@ -1,1 +1,1 @@
-"""Application middleware."""
+"""HTTP middleware."""

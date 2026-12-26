@@ -1,1 +1,1 @@
-"""Database infrastructure."""
+"""PostgreSQL infrastructure."""

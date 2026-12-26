@@ -53,10 +53,10 @@ def test_health_is_live() -> None:
 def test_ready_reports_all_dependencies() -> None:
     with ExitStack() as stack:
         client = stack.enter_context(TestClient(app))
-        client.app.state.database_engine = MockEngine()
-        client.app.state.redis_client = MockRedis()
-        client.app.state.qdrant_client = MockQdrant()
-        client.app.state.object_storage_client = MockObjectStorage()
+        app.state.database_engine = MockEngine()
+        app.state.redis_client = MockRedis()
+        app.state.qdrant_client = MockQdrant()
+        app.state.object_storage_client = MockObjectStorage()
         response = client.get("/api/v1/ready")
     assert response.status_code == 200
     assert response.json()["status"] == "ready"

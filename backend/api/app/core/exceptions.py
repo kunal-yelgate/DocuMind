@@ -1,11 +1,11 @@
-"""Application exception types."""
+"""Safe application error types and handlers."""
 
 from fastapi import Request
 from fastapi.responses import JSONResponse
 
 
 class ApplicationError(Exception):
-    """Safe application-level error."""
+    """Base error for expected application failures."""
 
     def __init__(self, code: str, message: str, status_code: int = 400) -> None:
         super().__init__(message)
@@ -14,14 +14,22 @@ class ApplicationError(Exception):
         self.status_code = status_code
 
 
-async def application_error_handler(request: Request, exc: Exception) -> JSONResponse:
+async def application_error_handler(
+    request: Request,
+    exc: Exception,
+) -> JSONResponse:
     del request
-    if isinstance(exc, ApplicationError):
+    if not isinstance(exc, ApplicationError):
         return JSONResponse(
-            status_code=exc.status_code,
-            content={"error": {"code": exc.code, "message": exc.message}},
+            status_code=500,
+            content={
+                "error": {
+                    "code": "INTERNAL_ERROR",
+                    "message": "Internal server error",
+                }
+            },
         )
     return JSONResponse(
-        status_code=500,
-        content={"error": {"code": "internal_error", "message": "An unexpected error occurred"}},
+        status_code=exc.status_code,
+        content={"error": {"code": exc.code, "message": exc.message}},
     )
